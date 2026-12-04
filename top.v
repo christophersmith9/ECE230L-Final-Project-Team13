@@ -36,7 +36,7 @@ seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) ,
 /******** UNCOMMENT & UPDATE THIS SECTION ********/
 //wire "count" feeds in count value to seven segment display. This should be a 6-bit value
 //This will decide if seven segment display shows stopwatch count or timer count
-//wire [5:0] count = ;
+wire [5:0] count;
 
 /******** UPDATE THIS SECTION ********/
 /******* INITIALIZE STOPWATCH AND TIMER MODULE ***********/
@@ -45,23 +45,36 @@ wire mode   = sw[0];        // 0 = stopwatch, 1= timer
 wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
 wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
-                                                            /*
-wire [5:0] stopwatch_cnt;
+
 wire stopwatch_en = (~mode) & run;
+wire timer_en = (mode) & run;
+wire [5:0] stopwatch_state;
+wire [5:0] timer_state;
+//Mux to decide if stopwatch or timer's state is output to count based on sw[0]
+//Mode (0 = stopwatch, 1 = timer)
+assign count = (sw[0]) ? stopwatch_state : timer_state;
 
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
-wire [5:0] stopwatch_cnt;
-
-stopwatch stopwatch_inst (
+stopwatch stopwatch(
     .clk(clk_1Hz),
     .rst(btnC),
-    .en(stopwatch_en),
-    .state(stopwatch_cnt)
-                                                            */
+    .en(stopwatch_en), //~sw[0] & sw[1]
+    .state(stopwatch_state)
+);
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
+timer timer(
+    .clk(clk_1Hz),
+    .rst(btnC),
+    .en(timer_en), //sw[0] & sw[1]
+    .load(load), //sw[2]
+    .load_value(load_value), //sw[15:10]
+    .state(timer_state)
+);
 
+assign led[8:3] = stopwatch_state;
+assign led[15:10] = timer_state; 
 
 endmodule

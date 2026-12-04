@@ -26,11 +26,11 @@ module stopwatch(
         .Cout(carry[0])
     );
     
-    d_flipflop bit0_DFF (
-        .D(next_state[0]),
+    dff bit0_DFF (
+        .d(next_state[0]),
         .clk(clk),
-        .reset(rst),
-        .Q(state[0])
+        .rst(rst),
+        .q(state[0])
     );
     
     //Bit 1
@@ -42,11 +42,11 @@ module stopwatch(
         .Cout(carry[1])
     );
     
-    d_flipflop bit1_DFF (
-        .D(next_state[1]),
+    dff bit1_DFF (
+        .d(next_state[1]),
         .clk(clk),
-        .reset(rst),
-        .Q(state[1])
+        .rst(rst),
+        .q(state[1])
     );
     
     //Bit 2
@@ -58,11 +58,11 @@ module stopwatch(
         .Cout(carry[2])
     );
     
-    d_flipflop bit2_DFF (
-        .D(next_state[2]),
+    dff bit2_DFF (
+        .d(next_state[2]),
         .clk(clk),
-        .reset(rst),
-        .Q(state[2])
+        .rst(rst),
+        .q(state[2])
     );
     
     //Bit 3
@@ -74,11 +74,11 @@ module stopwatch(
         .Cout(carry[3])
     );
     
-    d_flipflop bit3_DFF (
-        .D(next_state[3]),
+    dff bit3_DFF (
+        .d(next_state[3]),
         .clk(clk),
-        .reset(rst),
-        .Q(state[3])
+        .rst(rst),
+        .q(state[3])
     );
     
     //Bit 4
@@ -90,11 +90,11 @@ module stopwatch(
         .Cout(carry[4])
     );
     
-    d_flipflop bit4_DFF (
-        .D(next_state[4]),
+    dff bit4_DFF (
+        .d(next_state[4]),
         .clk(clk),
-        .reset(rst),
-        .Q(state[4])
+        .rst(rst),
+        .q(state[4])
     );
     
     //Bit 5
@@ -106,13 +106,12 @@ module stopwatch(
         .Cout(carry[5])
     );
     
-    d_flipflop bit5_DFF (
-        .D(next_state[5]),
+    dff bit5_DFF (
+        .d(next_state[5]),
         .clk(clk),
-        .reset(rst),
-        .Q(state[5])
+        .rst(rst),
+        .q(state[5])
     );
     
     
 endmodule
-
